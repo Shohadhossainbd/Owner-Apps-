@@ -1,0 +1,137 @@
+[file name]: proguard-rules.pro
+[file content begin]
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+
+# Keep Device Owner classes
+-keep class com.rohan.smartemilocker.receiver.DeviceOwnerReceiver { *; }
+-keep class com.rohan.smartemilocker.receiver.** { *; }
+
+# Keep all activities
+-keep class com.rohan.smartemilocker.**Activity { *; }
+
+# Keep all services
+-keep class com.rohan.smartemilocker.**Service { *; }
+
+# Keep all receivers
+-keep class com.rohan.smartemilocker.**Receiver { *; }
+
+# Keep models
+-keep class com.rohan.smartemilocker.data.models.** { *; }
+
+# Keep Gson models
+-keepclassmembers class * implements com.google.gson.internal.bind.JsonDeserializer {
+    public <methods>;
+}
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Firebase
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.firebase.**
+
+# QR Scanner
+-keep class com.journeyapps.** { *; }
+-dontwarn com.journeyapps.**
+
+# Device Policy
+-keep class android.app.admin.** { *; }
+-dontwarn android.app.admin.**
+
+# SMS permissions
+-keep class android.provider.Telephony { *; }
+
+# Timber logging
+-keep class timber.log.** { *; }
+-keep class org.slf4j.** { *; }
+-dontwarn org.slf4j.**
+
+# Keep all interfaces
+-keep interface * {
+    *;
+}
+
+# Keep callback methods
+-keepclassmembers class * {
+    void on*(**);
+}
+
+# Keep parcelable
+-keep class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+# Keep Serializable
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    !static !transient <fields>;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# Keep annotations
+-keepattributes *Annotation*,InnerClasses
+-keepattributes Signature
+-keepattributes EnclosingMethod
+
+# Keep resource IDs
+-keepclassmembers class **.R$* {
+    public static <fields>;
+}
+
+# For native methods
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# For enumeration classes
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# Keep custom view classes
+-keep public class * extends android.view.View {
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+    public void set*(...);
+}
+
+# Keep onClick listeners
+-keepclassmembers class * extends android.content.Context {
+    public void *(android.view.View);
+}
+
+# Remove logging in release
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+    public static *** w(...);
+    public static *** e(...);
+}
+[file content end]

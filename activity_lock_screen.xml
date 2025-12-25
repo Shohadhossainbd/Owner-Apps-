@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#C62828"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <!-- Warning Icon -->
+    <ImageView
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@android:drawable/ic_lock_lock"
+        android:tint="#FFFFFF"
+        android:layout_marginBottom="24dp" />
+
+    <!-- App Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Rohan Smart EMI Locker"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Device Locked - Payment Overdue"
+        android:textColor="#FFCDD2"
+        android:textSize="16sp"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Customer Info Card -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Customer Name -->
+            <TextView
+                android:id="@+id/tvCustomerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer: Loading..."
+                android:textColor="#212121"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Due Amount -->
+            <TextView
+                android:id="@+id/tvDueAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Due Amount: ₹0"
+                android:textColor="#D32F2F"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Due Date -->
+            <TextView
+                android:id="@+id/tvDueDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Due Date: "
+                android:textColor="#757575"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Overdue Days -->
+            <TextView
+                android:id="@+id/tvOverdueDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Overdue: 0 days"
+                android:textColor="#F57C00"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Dealer Contact -->
+            <TextView
+                android:id="@+id/tvDealerContact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dealer: "
+                android:textColor="#388E3C"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Make Payment Button -->
+    <Button
+        android:id="@+id/btnMakePayment"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="MAKE PAYMENT NOW"
+        android:textColor="#FFFFFF"
+        android:background="#4CAF50"
+        android:textSize="18sp"
+        android:textAllCaps="false"
+        android:drawableStart="@android:drawable/ic_menu_save"
+        android:drawablePadding="12dp"
+        android:elevation="8dp"
+        android:layout_marginBottom="16dp"
+        style="@style/Widget.AppCompat.Button.Colored" />
+
+    <!-- Button Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <!-- Emergency Call -->
+        <Button
+            android:id="@+id/btnEmergencyCall"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Emergency"
+            android:textColor="#FFFFFF"
+            android:background="#1976D2"
+            android:drawableStart="@android:drawable/ic_menu_call"
+            android:drawablePadding="8dp"
+            style="@style/Widget.AppCompat.Button.Borderless.Colored" />
+
+        <!-- Contact Dealer -->
+        <Button
+            android:id="@+id/btnContactDealer"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Call Dealer"
+            android:textColor="#FFFFFF"
+            android:background="#388E3C"
+            android:drawableStart="@android:drawable/ic_dialog_email"
+            android:drawablePadding="8dp"
+            style="@style/Widget.AppCompat.Button.Borderless.Colored" />
+
+    </LinearLayout>
+
+    <!-- Footer -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Note: Device will unlock automatically after payment confirmation"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:layout_marginTop="32dp"
+        android:alpha="0.8" />
+
+</LinearLayout>

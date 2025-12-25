@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    
+    <!-- ========== BASE CONFIG ========== -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    
+    <!-- ========== DOMAIN SPECIFIC ========== -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.rohanemilocker.com</domain>
+        <domain includeSubdomains="true">secure.rohanemilocker.com</domain>
+        <domain includeSubdomains="true">retailer.rohanemilocker.com</domain>
+        
+        <pin-set expiration="2025-12-31">
+            <!-- Production SSL Pins (Add your actual pins) -->
+            <pin digest="SHA-256">7HIpactkIAq2Y49orFOOQKurWxmmSFZhBCoQYcRhJ3Y=</pin>
+            <pin digest="SHA-256">YLh1dUR9y6Kja30RrAn7JKnbQG/uEtLMkBgFF2Fuihg=</pin>
+        </pin-set>
+    </domain-config>
+    
+    <!-- ========== DEBUG OVERRIDE ========== -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+    
+</network-security-config>

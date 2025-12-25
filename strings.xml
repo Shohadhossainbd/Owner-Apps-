@@ -1,0 +1,63 @@
+
+<resources>
+    <!-- App Info -->
+    <string name="app_name">Rohan Smart EMI Locker</string>
+    <string name="app_tagline">Professional Device Financing Solution</string>
+    <string name="app_footer">© Rohan Technologies | Device Financing Solution</string>
+    <string name="app_logo">Rohan EMI Logo</string>
+    
+    <!-- Provisioning Screen -->
+    <string name="scan_qr_code">Scan Dealer QR Code</string>
+    <string name="provisioning_instructions">1. This device is being financed through Rohan Smart EMI\n2. Scan the QR code provided by your dealer\n3. The app will configure your device for EMI payments\n4. Make timely payments to keep your device unlocked\n5. Contact your dealer for any issues</string>
+    
+    <!-- Device Admin -->
+    <string name="device_admin_description">Required for device security and EMI management. Allows app to lock device if payments are missed.</string>
+    
+    <!-- Lock Screen -->
+    <string name="locked_title">Device Locked</string>
+    <string name="locked_subtitle">Payment Overdue - EMI Pending</string>
+    <string name="make_payment">MAKE PAYMENT NOW</string>
+    <string name="emergency_call">Emergency Call</string>
+    <string name="contact_dealer">Contact Dealer</string>
+    <string name="payment_note">Note: Device will unlock automatically after payment confirmation</string>
+    
+    <!-- Notifications -->
+    <string name="notification_channel_emi">EMI Alerts</string>
+    <string name="notification_channel_commands">Remote Commands</string>
+    
+    <!-- Messages -->
+    <string name="msg_camera_permission">Camera permission required to scan QR code</string>
+    <string name="msg_qr_invalid">Invalid QR code. Please scan the code provided by your dealer.</string>
+    <string name="msg_setup_complete">Device setup complete! Your device is now configured for EMI payments.</string>
+    <string name="msg_setup_failed">Setup failed. Please contact your dealer.</string>
+    <string name="msg_device_locked">Device locked due to overdue payment. Please make payment to unlock.</string>
+    <string name="msg_device_unlocked">Payment received. Device unlocked.</string>
+    
+    <!-- Buttons -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_accept">Accept</string>
+    <string name="btn_decline">Decline</string>
+    
+    <!-- Payment Options -->
+    <string name="payment_cash">Cash Payment to Dealer</string>
+    <string name="payment_bank">Bank Transfer</string>
+    <string name="payment_mobile">Mobile Banking</string>
+    
+    <!-- SMS Commands -->
+    <string name="sms_lock">LOCK</string>
+    <string name="sms_unlock">UNLOCK</string>
+    <string name="sms_status">STATUS</string>
+    <string name="sms_payment">PAYMENT</string>
+    
+    <!-- Errors -->
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_server">Server error. Please try again later.</string>
+    <string name="error_permission">Permission denied. App needs permission to function.</string>
+    <string name="error_admin_required">Device administrator permission required</string>
+    
+    <!-- Confirmation Dialog -->
+    <string name="confirm_setup_title">Confirm EMI Setup</string>
+    <string name="confirm_setup_message">By accepting, you agree:\n1. Device will lock if payments are missed\n2. Dealer can lock/unlock remotely\n3. App cannot be uninstalled during EMI period\n4. You must make timely payments</string>
+</resources>

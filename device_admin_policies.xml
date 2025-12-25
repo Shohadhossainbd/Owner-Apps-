@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <uses-policies>
+        <!-- ========== BASIC DEVICE CONTROL ========== -->
+        <force-lock />
+        <reset-password />
+        <limit-password />
+        <watch-login />
+        <expire-password />
+        
+        <!-- ========== DEVICE FEATURE CONTROL ========== -->
+        <disable-camera />
+        <disable-keyguard-features />
+        <set-screen-capture-disabled />
+        
+        <!-- ========== CRITICAL: ANTI-UNINSTALL ========== -->
+        <block-uninstall />
+        <clear-app-data />
+        <set-application-hidden />
+        <install-existing-package />
+        
+        <!-- ========== DEVICE OWNER EXCLUSIVE ========== -->
+        <set-user-restriction />
+        <set-global-setting />
+        <set-restrictions-provider />
+        <set-lock-task-packages />
+        <set-keyguard-disabled />
+        <set-status-bar-disabled />
+        <set-permitted-accessibility-services />
+        <set-permitted-input-methods />
+        
+        <!-- ========== FACTORY RESET PROTECTION ========== -->
+        <set-factory-reset-protection-policy />
+        <encrypted-storage />
+        <disable-account-management />
+        
+        <!-- ========== NETWORK CONTROL ========== -->
+        <set-network-whitelist />
+        <set-private-dns />
+        
+        <!-- ========== ULTIMATE SECURITY ========== -->
+        <wipe-data />
+        <reboot />
+        
+        <!-- ========== APP MANAGEMENT ========== -->
+        <uninstall-package />
+        
+    </uses-policies>
+    
+</device-admin>

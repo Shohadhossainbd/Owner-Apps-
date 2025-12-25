@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.rohan.smartemilocker">
+
+    <!-- =====================
+         MAXIMUM SECURITY PERMISSIONS
+         ===================== -->
+    
+    <!-- Essential Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    
+    <!-- Device Control (CRITICAL for Device Owner) -->
+    <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+    <uses-permission android:name="android.permission.BIND_DEVICE_OWNER" />
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <uses-permission android:name="android.permission.MANAGE_DEVICE_ADMINS" />
+    
+    <!-- Phone & Communication -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" 
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    
+    <!-- Camera for QR -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    
+    <!-- System Level Permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- Location (Optional - for tracking) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    
+    <!-- Storage (Logs) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- =====================
+         FEATURES (IMPORTANT for Device Owner)
+         ===================== -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="true" />
+        
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+        
+    <!-- Device Owner Requirement -->
+    <uses-feature
+        android:name="android.software.device_admin"
+        android:required="true" />
+        
+    <uses-feature
+        android:name="android.software.managed_users"
+        android:required="true" />
+
+    <!-- =====================
+         APPLICATION - MAXIMUM SECURITY CONFIG
+         ===================== -->
+    <application
+        android:name=".MainApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.RohanSmartEmiLocker"
+        android:persistent="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false" <!-- CHANGED: Must be false for security -->
+        android:networkSecurityConfig="@xml/network_security_config" <!-- ADD THIS -->
+        tools:ignore="GoogleAppIndexingWarning"
+        tools:targetApi="33">
+        
+        <!-- =====================
+             PROVISIONING ACTIVITY - Device Owner Setup (NEW)
+             ===================== -->
+        <activity
+            android:name=".provisioning.DeviceOwnerProvisioningActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Device Owner provisioning intent -->
+                <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
+            </intent-filter>
+        </activity>
+
+        <!-- =====================
+             QR SCAN ACTIVITY (After Device Owner setup)
+             ===================== -->
+        <activity
+            android:name=".provisioning.QrScanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.RohanSmartEmiLocker.Fullscreen"
+            android:screenOrientation="portrait">
+        </activity>
+
+        <!-- =====================
+             LOCK SCREEN ACTIVITY - Permanent Kiosk Mode
+             ===================== -->
+        <activity
+            android:name=".lock.LockScreenActivity"
+            android:exported="true"
+            android:theme="@style/Theme.RohanSmartEmiLocker.LockScreen"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:clearTaskOnLaunch="true">
+            <!-- REMOVED: HOME category (Causes Play Store rejection) -->
+            <!-- Device Owner will set this as home programmatically -->
+        </activity>
+
+        <!-- =====================
+             DEVICE OWNER RECEIVER (RENAMED & UPDATED)
+             ===================== -->
+        <receiver
+            android:name=".receiver.DeviceOwnerReceiver" <!-- CHANGED: Package & Name -->
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true"
+            android:enabled="true"
+            android:label="@string/app_name"
+            android:description="@string/device_owner_description">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_policies" /> <!-- CHANGED: New XML -->
+            
+            <intent-filter>
+                <!-- Device Owner specific intents -->
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+                <action android:name="android.app.action.DEVICE_OWNER_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             SMS COMMAND RECEIVER (UPDATED) - FIXED
+             ===================== -->
+        <receiver
+            android:name=".receiver.SmsCommandReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <!-- ✅ android:permission="android.permission.BROADCAST_SMS" REMOVED -->
+            <intent-filter android:priority="1000"> <!-- MAXIMUM PRIORITY -->
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             BOOT RECEIVER (UPDATED) - FIXED
+             ===================== -->
+        <receiver
+            android:name=".boot.BootReceiver" <!-- ✅ CHANGED: .receiver থেকে .boot -->
+            android:exported="true"
+            android:enabled="true"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+                <!-- Additional OEM specific -->
+                <action android:name="android.intent.action.ACTION_BOOT_IPO" /> <!-- Huawei -->
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             SIM CHANGE RECEIVER (UPDATED)
+             ===================== -->
+        <receiver
+            android:name=".receiver.SimChangeReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SIM_STATE_CHANGED" />
+                <action android:name="android.telephony.action.SIM_CARD_STATE_CHANGED" />
+                <action android:name="android.telephony.action.SIM_APPLICATION_STATE_CHANGED" />
+                <action android:name="android.intent.action.AIRPLANE_MODE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             USB CONNECTION RECEIVER (NEW - Anti-Flashing)
+             ===================== -->
+        <receiver
+            android:name=".receiver.UsbConnectionReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+                <action android:name="android.hardware.usb.action.USB_DEVICE_DETACHED" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             PACKAGE CHANGE RECEIVER (NEW - Anti-Uninstall)
+             ===================== -->
+        <receiver
+            android:name=".receiver.PackageChangeReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!-- =====================
+             SERVICES - MAXIMUM SECURITY
+             ===================== -->
+        
+        <!-- ANTI-TAMPER SERVICE (NEW) -->
+        <service
+            android:name=".service.AntiTamperService"
+            android:exported="false"
+            android:foregroundServiceType="location|specialUse"
+            android:enabled="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+        </service>
+
+        <!-- DEVICE MONITOR SERVICE (UPDATED) -->
+        <service
+            android:name=".service.DeviceMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="location|connectedDevice"
+            android:enabled="true">
+        </service>
+
+        <!-- PAYMENT CHECK SERVICE (UPDATED) -->
+        <service
+            android:name=".service.PaymentCheckService"
+            android:exported="false"
+            android:enabled="true">
+        </service>
+
+        <!-- API SYNC SERVICE (NEW) -->
+        <service
+            android:name=".service.ApiSyncService"
+            android:exported="false"
+            android:enabled="true">
+        </service>
+
+        <!-- HEARTBEAT SERVICE (NEW) -->
+        <service
+            android:name=".service.HeartbeatService"
+            android:exported="false"
+            android:enabled="true">
+        </service>
+
+        <!-- =====================
+             PROVIDERS
+             ===================== -->
+        
+        <!-- FILE PROVIDER -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- DEVICE OWNER SETTINGS PROVIDER (NEW) -->
+        <provider
+            android:name=".provider.DeviceSettingsProvider"
+            android:authorities="${applicationId}.devicesettings"
+            android:exported="true"
+            android:readPermission="android.permission.BIND_DEVICE_ADMIN"
+            android:writePermission="android.permission.BIND_DEVICE_OWNER">
+        </provider>
+
+    </application>
+
+</manifest>
